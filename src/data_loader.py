@@ -4,7 +4,7 @@ import os
 DATA_PATH = "data/dataset.csv"
 
 def load_data():
-    # load from disk if already created
+    # load if already created
     if os.path.exists(DATA_PATH):
         print("Loading dataset from CSV...")
         return pd.read_csv(DATA_PATH)

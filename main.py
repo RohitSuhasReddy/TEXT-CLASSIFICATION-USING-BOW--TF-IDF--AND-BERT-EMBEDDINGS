@@ -26,14 +26,9 @@ from sklearn.metrics import accuracy_score, f1_score
 
 def main():
 
-    # -------------------------
-    # Load dataset
-    # -------------------------
     df = load_data()
 
-    # -------------------------
     # EDA
-    # -------------------------
     plot_class_distribution(df)
     plot_text_length(df)
     plot_length_by_class(df)
@@ -43,16 +38,13 @@ def main():
     X_text = df["text"]
     y = df["label"]
 
-    # -------------------------
     # Train-test split
-    # -------------------------
     X_train_text, X_test_text, y_train, y_test = train_test_split(
         X_text, y, test_size=0.2, random_state=42
     )
 
-    # =========================
     # Part A: Sparse Features
-    # =========================
+
 
     X_train_bow, bow_vec = get_bow(X_train_text)
     X_test_bow = bow_vec.transform(X_test_text)
@@ -81,9 +73,9 @@ def main():
 
     plot_partA_metrics(acc_bow, acc_tfidf, f1_bow, f1_tfidf)
 
-    # =========================
+
     # Part B: Embeddings
-    # =========================
+
 
     X_bert = get_embeddings(X_text)
 
@@ -107,13 +99,13 @@ def main():
         f1_bow, f1_tfidf, f1_bert
     )
 
-    # =========================
+
     # Part C: Models
-    # =========================
+
 
     print("\n--- Part C Results ---")
 
-    # ---- TF-IDF models ----
+    # TF-IDF models
     tfidf_results = run_supervised_models(
         X_train_tfidf, X_test_tfidf, y_train, y_test
     )
@@ -130,7 +122,7 @@ def main():
     plot_partC_metrics(tfidf_results, "TF-IDF Models", "partC_tfidf")
 
 
-    # ---- BERT models ----
+    # BERT models
     bert_results = run_supervised_models(
         X_train_bert, X_test_bert, y_train, y_test
     )
@@ -147,15 +139,15 @@ def main():
     plot_partC_metrics(bert_results, "BERT Models", "partC_bert")
 
 
-        # =========================
+
     # Part D: Dimensionality Reduction
-    # =========================
+
 
     print("\n--- Part D Results ---")
 
     components_list = [50, 100, 200, 300]
 
-    # ---- TF-IDF (SVD) ----
+    # TF-IDF (SVD) 
     tfidf_variances = []
     tfidf_accuracies = []
 
@@ -187,7 +179,7 @@ def main():
     )
 
 
-    # ---- BERT (PCA) ----
+    # BERT (PCA) 
     bert_variances = []
     bert_accuracies = []
 

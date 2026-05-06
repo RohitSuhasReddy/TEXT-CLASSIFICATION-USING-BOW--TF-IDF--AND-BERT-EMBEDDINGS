@@ -9,10 +9,10 @@ EMBED_PATH = "data/bert_embeddings.npy"
 def get_embeddings(texts, batch_size=32):
 
     if os.path.exists(EMBED_PATH):
-        print("Loading cached embeddings...")
+        print("Loading cached embeddings....")
         return np.load(EMBED_PATH)
 
-    print("Generating embeddings...")
+    print("Generating embeddings....")
 
     tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
     model = AutoModel.from_pretrained("distilbert-base-uncased")

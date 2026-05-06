@@ -8,9 +8,9 @@ def ensure_dir():
     os.makedirs(PLOT_DIR, exist_ok=True)
 
 
-# -------------------------
+
 # Part A plots
-# -------------------------
+
 def plot_partA_metrics(acc_bow, acc_tfidf, f1_bow, f1_tfidf):
     ensure_dir()
 
@@ -35,9 +35,9 @@ def plot_partA_metrics(acc_bow, acc_tfidf, f1_bow, f1_tfidf):
     plt.close()
 
 
-# -------------------------
+
 # Part B plots
-# -------------------------
+
 def plot_partB_metrics(acc_bow, acc_tfidf, acc_bert,
                        f1_bow, f1_tfidf, f1_bert):
     ensure_dir()
@@ -118,9 +118,9 @@ def plot_partD_performance(components, accuracies, title, filename):
     plt.savefig(f"{PLOT_DIR}/{filename}.png")
     plt.close()
 
-# -------------------------
+
 # EDA plots
-# -------------------------
+
 def plot_class_distribution(df):
     ensure_dir()
 
@@ -165,9 +165,9 @@ def plot_length_by_class(df):
     plt.savefig(f"{PLOT_DIR}/eda_length_vs_class.png")
     plt.close()
 
-# -------------------------
-# Advanced EDA plots
-# -------------------------
+
+# EDA_2 plots
+
 from collections import Counter
 import re
 

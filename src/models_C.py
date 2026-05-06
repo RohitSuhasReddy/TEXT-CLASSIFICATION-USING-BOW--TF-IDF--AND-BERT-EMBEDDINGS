@@ -29,7 +29,7 @@ def run_supervised_models(X_train, X_test, y_train, y_test):
     acc, f1 = evaluate_model(svm_linear, X_train, X_test, y_train, y_test)
     results["SVM-Linear"] = (acc, f1)
 
-    # RBF SVM
+    # RBF, SVM
     svm_rbf = SVC(kernel="rbf")
     acc, f1 = evaluate_model(svm_rbf, X_train, X_test, y_train, y_test)
     results["SVM-RBF"] = (acc, f1)
@@ -47,11 +47,11 @@ def run_kmeans(X_train, X_test, y_train, y_test, n_clusters=5):
 
     kmeans.fit(X_train)
 
-    # predict clusters
+    # predicting clusters
     train_clusters = kmeans.predict(X_train)
     test_clusters = kmeans.predict(X_test)
 
-    # map clusters to labels
+    # mapping clusters to labels
     label_map = {}
     for i in range(n_clusters):
         mask = (train_clusters == i)
